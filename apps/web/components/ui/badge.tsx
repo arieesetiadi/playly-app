@@ -16,6 +16,7 @@ const badgeVariants = cva(
         default: "bg-primary-container text-on-primary-container",
         neutral: "bg-secondary-container text-on-secondary-container",
         outline: "border border-outline-variant text-on-surface-variant",
+        tertiary: "bg-tertiary-container text-on-tertiary-container",
         warning: "bg-warning-container text-on-warning-container",
         error: "bg-error-container text-on-error-container",
         info: "bg-info-container text-on-info-container",
