@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { SiteHeader } from "@/components/layout/site-header"
-import { DiscoveryView } from "@/components/events/discovery-view"
-import { EVENTS } from "@/lib/events"
+import { DiscoveryView, EVENTS } from "@/features/events"
 
 export const metadata: Metadata = {
   title: "Discover — Playly",

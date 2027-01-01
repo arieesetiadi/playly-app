@@ -1,14 +1,7 @@
-import type { Metadata } from "next"
-import { AuthCard, AuthShell } from "@/components/auth/auth-shell"
-import { SignUpForm } from "@/components/auth/sign-up-form"
+import { AuthCard, AuthShell } from "./auth-shell"
+import { SignUpForm } from "./sign-up-form"
 
-export const metadata: Metadata = {
-  title: "Create your account — Playly",
-  description:
-    "Join local tennis, padel, and recreational sports events in minutes.",
-}
-
-export default function SignUpPage() {
+function SignUpScreen() {
   return (
     <AuthShell backHref="/discover" backLabel="Browse events">
       <AuthCard>
@@ -25,3 +18,5 @@ export default function SignUpPage() {
     </AuthShell>
   )
 }
+
+export { SignUpScreen }

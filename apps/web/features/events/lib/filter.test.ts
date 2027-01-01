@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { EVENTS, type Event } from "../events"
+import { EVENTS, type Event } from "./events"
 import { applyEventFilters, type EventFilters } from "./filter"
 
 const baseFilters: EventFilters = {

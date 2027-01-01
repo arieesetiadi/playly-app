@@ -7,13 +7,13 @@ import { Chip } from "@/components/ui/chip"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select } from "@/components/ui/select"
-import { EventCard } from "@/components/events/event-card"
+import { EventCard } from "./event-card"
 import {
   applyEventFilters,
   type EventFilters,
   type SortKey,
-} from "@/lib/events/filter"
-import type { Event } from "@/lib/events"
+} from "../lib/filter"
+import type { Event } from "../lib/events"
 
 const DEFAULT_LOCATION = "San Francisco, CA"
 

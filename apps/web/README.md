@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/create-next-app).
+# Playly web
 
-## Getting Started
+Next.js App Router frontend. Organised feature-first: `app/` holds routing and
+nothing else, product code lives in `features/`.
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```text
+app/                    routes only — metadata + one screen element
+  (auth)/sign-in        route group, no URL segment
+  (auth)/sign-up
+  (auth)/reset-password
+  discover
+  styleguide            dev reference for tokens and primitives
+features/
+  auth/                 sign in, sign up, password reset
+    components/         screens (layout composition) + forms (interaction)
+    lib/                feature-local helpers
+    index.ts            public API
+  events/               discovery list, filters, event card
+    components/
+    lib/                types, fixtures, formatters, filter logic + tests
+    index.ts
+components/             shared UI across features
+  ui/                   design-system primitives (shadcn registry target)
+  brand/                logo
+  layout/               app chrome (header)
+lib/utils.ts            `cn` re-export for the shadcn CLI alias
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Conventions
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Route files stay thin.** `app/**/page.tsx` exports `metadata` and renders
+  one screen component. No feature markup, no state, no data fetching.
+- **Import within a feature relatively** (`./password-input`, `../lib/filter`).
+  **Across features use the barrel** (`@/features/events`) — never reach into
+  another feature's internals.
+- **Shared UI lives in `components/`**, not in features. `components/ui` is
+  what `components.json` points the shadcn CLI at, so `shadcn add <name>`
+  writes to the right place.
+- **A feature owns its state, logic, and tests.** Pure logic (filter/sort,
+  formatters) goes in `features/<name>/lib` with a colocated `*.test.ts`
+  (Vitest); components stay presentational.
+- **Adding a feature:** create `features/<name>/{components,lib}`, add an
+  `index.ts` with explicit named exports (no `export *`), then add the route
+  under `app/` that renders its screen.
+- **Client boundaries:** `"use client"` belongs on the interactive leaves
+  (forms, toggles, filter views), not on screens or pages.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load Inter, a custom Google Font.
+## Commands
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm dev          # http://localhost:3000
+pnpm lint
+pnpm check-types
+pnpm test         # vitest
+pnpm build
+```

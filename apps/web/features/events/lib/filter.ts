@@ -1,4 +1,4 @@
-import type { Event } from "../events"
+import type { Event } from "./events"
 
 export type SortKey = "soonest" | "price" | "spots"
 

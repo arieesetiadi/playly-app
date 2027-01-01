@@ -28,7 +28,7 @@ Playly is a sports event discovery and booking platform. This is a pnpm + Turbor
 - Prefer shared packages for API contracts, DTOs, schemas, and genuinely cross-app utilities. Avoid sharing backend domain logic with the frontend or creating needless coupling.
 
 ## Architecture
-- `apps/web`: Next.js UI and frontend orchestration.
+- `apps/web`: Next.js UI and frontend orchestration, organised feature-first (`app/` routing only, product code in `features/<name>/`, shared UI in `components/`). See `apps/web/README.md`.
 - `apps/api`: NestJS API, domain logic, authorization, and data access.
 - Keep business rules and authoritative validation on the backend; never trust client-side checks.
 - Keep modules cohesive and dependencies explicit. Avoid circular dependencies and unnecessary layers.

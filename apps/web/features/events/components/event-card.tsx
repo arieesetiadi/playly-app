@@ -7,7 +7,7 @@ import {
   formatPrice,
   formatSport,
   type Event,
-} from "@/lib/events"
+} from "../lib/events"
 
 const SPORT_VARIANT = {
   tennis: "default",

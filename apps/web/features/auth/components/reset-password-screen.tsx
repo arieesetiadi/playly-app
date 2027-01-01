@@ -1,13 +1,7 @@
-import type { Metadata } from "next"
-import { AuthCard, AuthShell } from "@/components/auth/auth-shell"
-import { ResetPasswordForm } from "@/components/auth/reset-password-form"
+import { AuthCard, AuthShell } from "./auth-shell"
+import { ResetPasswordForm } from "./reset-password-form"
 
-export const metadata: Metadata = {
-  title: "Reset your password — Playly",
-  description: "Request a link to reset your Playly password.",
-}
-
-export default function ResetPasswordPage() {
+function ResetPasswordScreen() {
   return (
     <AuthShell backHref="/sign-in" backLabel="Back to sign in">
       <AuthCard>
@@ -25,3 +19,5 @@ export default function ResetPasswordPage() {
     </AuthShell>
   )
 }
+
+export { ResetPasswordScreen }
